@@ -1,0 +1,20 @@
+{
+  "name": "little-royale",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/tests.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jsdom": "^31.3.0",
+    "three": "0.187.0"
+  },
+  "description": "Children’s occasionwear boutique with Pakistani rupee pricing, a 3D gift scene, a cart and a store manager.",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=24"
+  }
+}

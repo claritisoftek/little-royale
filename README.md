@@ -1,2 +1,42 @@
-# little-royale
-Children’s occasionwear boutique with Pakistani rupee pricing, a 3D gift scene, a cart and a store manager.
+# Little Royale
+
+A children’s partywear boutique for weddings, Eid and birthdays. Families can browse an occasion, save a look and choose a size before ordering in Pakistani rupees.
+
+**Node.js 24 · JavaScript · Three.js · Cloudflare Workers · D1 · R2**
+
+![Little Royale homepage](docs/preview.jpg)
+
+[Mobile view](docs/mobile.jpg) · [Admin panel](docs/admin.jpg) · [License](LICENSE)
+
+## Try it locally
+
+Use Node.js 24.2 or later with npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [the homepage](http://127.0.0.1:5173/) and [the editor](http://127.0.0.1:5173/admin). Local development simulates an owner on the loopback interface. Keep the server on your own machine and use sample data only.
+
+1. Explore the occasion filters and the 12-item sample collection.
+2. Add a piece to the wishlist, choose a size and leave a gift note at checkout.
+3. Open the manager at `/admin` to change a price or update a cash-on-delivery order. Look up the order with its number and email.
+
+## How it works
+
+[motion.js](motion.js) builds the animated gift box and confetti. A fallback keeps the gift interaction available without WebGL. The [server](server.js) checks sizing and recalculates PKR totals before accepting a purchase. USD and AED are estimates based on fixed rates.
+
+Local SQLite data and uploads stay in `.local/`. To require a local password, set `LOCAL_ADMIN_PASSWORD` and use the username `admin`. Run `npm run build` followed by `npm test` to test the packaged Worker with a temporary database.
+
+## Hosting
+
+The build writes `dist/server/index.js`. The hosted version expects a trusted Sites gateway that authenticates users and replaces the identity header. Keep the Worker behind that gateway. Bind D1 as `DB` and R2 as `BUCKET`, apply the [migrations](drizzle/) and set the private `ADMIN_EMAIL` binding in the hosting environment.
+
+For Sites deployments, copy [hosting.example.json](hosting.example.json) to `.openai/hosting.json` and set your own project ID before building. Local builds work without that file. See [operator notes](docs/operations.md) for more details.
+
+## License
+
+Copyright © 2026 claritisoftek. The original application code is licensed under the [GNU General Public License](LICENSE), version 3 or any later version (`GPL-3.0-or-later`). It is provided without warranty.
+
+Three.js, Lucide icons and the bundled fonts retain their own licenses. See the [third-party notices](licenses/). The illustrations and product imagery were generated for this portfolio demonstration.

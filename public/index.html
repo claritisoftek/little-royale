@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Little Royale | Children’s Partywear</title>
+    <meta
+      name="description"
+      content="Explore children’s occasionwear, birthday dresses, tailoring and finishing touches for celebrations."
+    />
+    <link rel="icon" href="/crown.svg" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/italic.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/dm-sans.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/store.js"></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <div class="wrap">
+        <div id="message"></div>
+        <div class="utilities">
+          <button data-do="track">Track Order</button
+          ><button data-do="help">Help</button
+          ><button data-do="currency">PKR</button>
+        </div>
+      </div>
+    </div>
+    <header class="wrap">
+      <button class="mobile" data-do="menu" aria-label="Menu"></button>
+      <a class="logo" href="#home"></a>
+      <nav aria-label="Collections"></nav>
+      <div class="shortcuts">
+        <button id="search" data-do="search" aria-label="Search">
+          <span>Search for partywear...</span>
+        </button>
+        <button data-do="account" aria-label="My orders"></button>
+        <button data-do="wishlist" aria-label="Wishlist"></button>
+        <button data-do="bag" aria-label="Shopping bag"></button>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero" aria-label="Featured collections">
+        <img
+          class="campaign"
+          fetchpriority="high"
+          src="/art/royal.webp"
+          alt="Children in a blush embroidered gown and a cream suit at a celebration"
+        />
+        <div class="veil"></div>
+        <div class="foil"></div>
+        <div class="hero-content">
+          <div class="hero-copy"></div>
+          <div class="pledge"></div>
+        </div>
+        <div class="dots" aria-label="Select campaign"></div>
+      </section>
+      <section class="occasions" id="occasions">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Shop by Occasion</h2>
+            <button class="more" data-do="occasions">View All</button>
+          </div>
+          <div class="categories"></div>
+        </div>
+      </section>
+      <section class="wrap shelf" id="new"></section>
+      <section class="wrap promos"></section>
+      <section class="wrap shelf" id="best"></section>
+      <section class="inspiration">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Style Inspiration</h2>
+            <button class="more" data-do="gallery">View Gallery</button>
+          </div>
+          <div id="looks"></div>
+        </div>
+      </section>
+      <section class="reviews wrap">
+        <h2>What Parents Love</h2>
+        <div id="reviews"></div>
+      </section>
+      <section class="perks wrap"></section>
+    </main>
+    <main id="catalog" class="wrap" hidden></main>
+    <div class="newsletter">
+      <div class="wrap">
+        <div id="join"></div>
+        <form id="subscribe">
+          <input
+            type="email"
+            name="email"
+            autocomplete="email"
+            placeholder="Enter your email address"
+            aria-label="Email address"
+            required
+          /><button class="btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <footer>
+      <div class="wrap">
+        <div class="columns"></div>
+        <div class="copyright"></div>
+      </div>
+    </footer>
+    <dialog id="modal" aria-labelledby="dialog-title">
+      <button class="close" data-do="close" aria-label="Close"></button>
+      <div id="inner"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

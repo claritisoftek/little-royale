@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Little Royale | Boutique Manager</title>
+    <link rel="icon" href="/crown.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/admin.css" />
+    <script type="module" src="/admin.js"></script>
+  </head>
+  <body>
+    <div class="bar">
+      <a href="/" target="_blank" class="logo"
+        ><img src="/crown.svg" alt="" /><span>Little Royale</span
+        ><small>Boutique Manager</small></a
+      ><a href="/" class="link" target="_blank">View storefront</a>
+    </div>
+    <div class="layout">
+      <aside><div id="pages"></div></aside>
+      <main>
+        <div class="tools">
+          <div class="between">
+            <h1>Shop settings</h1>
+            <button id="save" class="btn" disabled>Save changes</button>
+          </div>
+          <p role="status" id="status">Checking owner access…</p>
+        </div>
+        <div id="editor"></div>
+      </main>
+    </div>
+  </body>
+</html>
